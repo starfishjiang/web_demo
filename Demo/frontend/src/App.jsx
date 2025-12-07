@@ -1,46 +1,24 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
-import * as util_request from './request/util.request'
-import * as websocket_client from './request/client.websocket'
+import { Routes, Route } from "react-router-dom";
+import Home from "./pages/Home";
+import Discover from "./pages/Discover";
+import Messages from "./pages/Messages";
+import Profile from "./pages/Profile";
+import Live from "./pages/Live";
+import BottomTabs from "./components/BottomTabs";
 
-function App() {
-  const [count, setCount] = useState(0)
-  const [title, setTitle] = useState("");
-
-  util_request.getTitle().then(result => {
-    console.log(title)
-    setTitle(result);
-  })
-
+export default function App() {
   return (
     <>
-      <div>
-        <a href="https://vitejs.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>{title}</h1>
-      <div className="card">
-        <button onClick={() => {
-          setCount((count) => count + 1);
-          websocket_client.send("Current Count is: " + count);
-        }}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/discover" element={<Discover />} />
+        <Route path="/messages" element={<Messages />} />
+        <Route path="/profile/:id" element={<Profile />} />
+        <Route path="/live/:id" element={<Live />} />
+      </Routes>
 
-export default App
+      {/* التابات تحت مثل تيك توك */}
+      <BottomTabs />
+    </>
+  );
+}
